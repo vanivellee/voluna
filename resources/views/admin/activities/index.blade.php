@@ -35,6 +35,12 @@
                             </td>
                             <td class="text-end">
                                 <a href="{{ route('admin.activities.edit', $activity) }}" class="btn btn-sm btn-warning">Edit</a>
+                                <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST" class="d-inline"
+                                      onsubmit="return confirm('Yakin ingin menghapus kegiatan ini?')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                </form>
                             </td>
                         </tr>
                     @empty

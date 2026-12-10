@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Activity;
 use App\Models\Category;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 
 class ActivityController extends Controller
 {
@@ -40,17 +41,38 @@ class ActivityController extends Controller
 
     public function edit(Activity $activity)
     {
-        //
+        $categories = Category::orderBy('name')->get();
+
+        return view('admin.activities.edit', compact('activity', 'categories'));
     }
 
     public function update(Request $request, Activity $activity)
     {
-        //
+        $validated = $request->validate($this->rules());
+
+        if ($request->hasFile('poster')) {
+            if ($activity->poster) {
+                Storage::disk('public')->delete($activity->poster);
+            }
+            $validated['poster'] = $request->file('poster')->store('posters', 'public');
+        }
+
+        $activity->update($validated);
+
+        return redirect()->route('admin.activities.index')
+            ->with('success', 'Kegiatan berhasil diperbarui.');
     }
 
     public function destroy(Activity $activity)
     {
-        //
+        if ($activity->poster) {
+            Storage::disk('public')->delete($activity->poster);
+        }
+
+        $activity->delete();
+
+        return redirect()->route('admin.activities.index')
+            ->with('success', 'Kegiatan berhasil dihapus.');
     }
 
     private function rules(): array
