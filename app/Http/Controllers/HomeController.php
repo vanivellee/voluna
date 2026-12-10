@@ -25,7 +25,6 @@ class HomeController extends Controller
     {
         $query = Activity::with('category');
 
-        // Pencarian kata kunci
         if ($request->filled('q')) {
             $search = $request->q;
             $query->where(function ($q) use ($search) {
@@ -35,16 +34,18 @@ class HomeController extends Controller
             });
         }
 
-        // Filter kategori
         if ($request->filled('kategori')) {
             $query->whereHas('category', function ($q) use ($request) {
                 $q->where('slug', $request->kategori);
             });
         }
 
-        // Filter lokasi
         if ($request->filled('lokasi')) {
             $query->where('location', $request->lokasi);
+        }
+
+        if ($request->filled('tanggal')) {
+            $query->whereDate('start_date', '>=', $request->tanggal);
         }
 
         $activities = $query->latest()->paginate(9)->withQueryString();

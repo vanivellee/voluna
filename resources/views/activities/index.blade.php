@@ -8,10 +8,10 @@
 
         <form action="{{ route('activities.index') }}" method="GET" class="card card-body shadow-sm border-0 mb-4">
             <div class="row g-2">
-                <div class="col-md-5">
+                <div class="col-md-4">
                     <input type="text" name="q" class="form-control" placeholder="Cari judul, penyelenggara, atau kata kunci..." value="{{ request('q') }}">
                 </div>
-                <div class="col-md-3">
+                <div class="col-md-2">
                     <select name="kategori" class="form-select">
                         <option value="">Semua Kategori</option>
                         @foreach ($categories as $category)
@@ -27,12 +27,15 @@
                         @endforeach
                     </select>
                 </div>
+                <div class="col-md-2">
+                    <input type="date" name="tanggal" class="form-control" value="{{ request('tanggal') }}" title="Kegiatan mulai dari tanggal">
+                </div>
                 <div class="col-md-2 d-grid">
                     <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> Cari</button>
                 </div>
             </div>
 
-            @if (request()->filled('q') || request()->filled('kategori') || request()->filled('lokasi'))
+            @if (request()->filled('q') || request()->filled('kategori') || request()->filled('lokasi') || request()->filled('tanggal'))
                 <div class="mt-2">
                     <a href="{{ route('activities.index') }}" class="small text-decoration-none">&times; Reset pencarian</a>
                 </div>
