@@ -1,59 +1,79 @@
 @extends('layouts.admin')
 
 @section('title', 'Kelola Kegiatan')
+@section('page_title', 'Dashboard Kelola Kegiatan')
 
 @section('content')
-    <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4 class="mb-0">Kelola Kegiatan</h4>
-        <a href="{{ route('admin.activities.create') }}" class="btn btn-primary">+ Tambah Kegiatan</a>
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="v-stat">
+                <div class="v-stat-label">Total Kegiatan</div>
+                <div class="v-stat-value">{{ $totalCount }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="v-stat">
+                <div class="v-stat-label">Status Aktif</div>
+                <div class="v-stat-value">{{ $activeCount }}</div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="v-stat">
+                <div class="v-stat-label">Status Selesai</div>
+                <div class="v-stat-value">{{ $finishedCount }}</div>
+            </div>
+        </div>
     </div>
 
-    <div class="card shadow-sm">
-        <div class="card-body p-0">
-            <table class="table table-hover align-middle mb-0">
-                <thead class="table-light">
+    <div class="v-panel">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+            <h2 class="v-panel-title">Daftar Kegiatan Volunteer</h2>
+            <a href="{{ route('admin.activities.create') }}" class="btn btn-v-primary">+ Tambah Kegiatan Baru</a>
+        </div>
+
+        <div class="table-responsive">
+            <table class="table v-table">
+                <thead>
                     <tr>
-                        <th>No.</th>
-                        <th>Judul</th>
+                        <th>No</th>
+                        <th>Judul Kegiatan</th>
                         <th>Kategori</th>
+                        <th>Lokasi</th>
                         <th>Batas Daftar</th>
                         <th>Status</th>
-                        <th class="text-end">Aksi</th>
+                        <th>Aksi</th>
                     </tr>
                 </thead>
                 <tbody>
                     @forelse ($activities as $activity)
                         <tr>
                             <td>{{ $activities->firstItem() + $loop->index }}</td>
-                            <td>{{ $activity->title }}</td>
+                            <td class="v-title-cell">{{ $activity->title }}</td>
                             <td>{{ $activity->category->name }}</td>
-                            <td>{{ $activity->registration_deadline->format('d M Y') }}</td>
+                            <td>{{ $activity->location }}</td>
+                            <td>{{ $activity->registration_deadline->translatedFormat('d M Y') }}</td>
                             <td>
-                                <span class="badge {{ $activity->status === 'aktif' ? 'bg-success' : 'bg-secondary' }}">
-                                    {{ ucfirst($activity->status) }}
-                                </span>
+                                <span class="v-status v-status-{{ $activity->status }}">{{ ucfirst($activity->status) }}</span>
                             </td>
-                            <td class="text-end">
-                                <a href="{{ route('admin.activities.edit', $activity) }}" class="btn btn-sm btn-warning">Edit</a>
+                            <td class="text-nowrap">
+                                <a href="{{ route('admin.activities.edit', $activity) }}" class="btn-v-edit">Edit</a>
                                 <form action="{{ route('admin.activities.destroy', $activity) }}" method="POST" class="d-inline"
                                       onsubmit="return confirm('Yakin ingin menghapus kegiatan ini?')">
                                     @csrf
                                     @method('DELETE')
-                                    <button type="submit" class="btn btn-sm btn-danger">Hapus</button>
+                                    <button type="submit" class="btn-v-delete">Hapus</button>
                                 </form>
                             </td>
                         </tr>
                     @empty
                         <tr>
-                            <td colspan="6" class="text-center text-muted py-4">Belum ada kegiatan.</td>
+                            <td colspan="7" class="text-center py-4">Belum ada kegiatan.</td>
                         </tr>
                     @endforelse
                 </tbody>
             </table>
         </div>
-    </div>
 
-    <div class="mt-3">
         {{ $activities->links() }}
     </div>
 @endsection

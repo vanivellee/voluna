@@ -3,38 +3,28 @@
 @section('title', 'Beranda')
 
 @section('content')
-    <section class="bg-primary text-white py-5">
-        <div class="container text-center py-4">
-            <h1 class="display-5 fw-bold">Temukan Kegiatan Volunteer</h1>
-            <p class="lead mb-4">Satu tempat untuk mencari informasi kegiatan relawan di berbagai bidang, lalu daftar langsung ke penyelenggaranya.</p>
-            <a href="{{ route('activities.index') }}" class="btn btn-light btn-lg fw-semibold">Jelajahi Kegiatan</a>
+    <section class="v-hero">
+        <div class="container">
+            <h1>Temukan Kegiatan Volunteer Impianmu</h1>
+            <p>Voluna hadir sebagai portal informasi terpusat yang memudahkan kamu menemukan berbagai kegiatan kerelawanan dari beragam penyelenggara dalam satu tempat.</p>
+            <a href="{{ route('activities.index') }}" class="btn btn-v-primary">Jelajahi Kegiatan</a>
         </div>
     </section>
 
-    <div class="container py-5">
-        <h4 class="fw-bold mb-3">Bidang Kegiatan</h4>
-        <div class="d-flex flex-wrap gap-2 mb-5">
-            @foreach ($categories as $category)
-                <a href="{{ route('activities.index', ['kategori' => $category->slug]) }}" class="btn btn-outline-primary">
-                    {{ $category->name }}
-                    <span class="badge bg-primary ms-1">{{ $category->activities_count }}</span>
-                </a>
-            @endforeach
-        </div>
-
-        <div class="d-flex justify-content-between align-items-center mb-3">
-            <h4 class="fw-bold mb-0">Kegiatan Terbaru</h4>
-            <a href="{{ route('activities.index') }}" class="text-decoration-none">Lihat semua &rarr;</a>
+    <section class="container pb-5">
+        <div class="v-section-heading">
+            <h2>Kegiatan Volunteer Terbaru</h2>
+            <p class="mb-0">Pilih kegiatan yang sesuai dengan minat dan lokasimu</p>
         </div>
 
         <div class="row g-4">
             @forelse ($latestActivities as $activity)
                 <div class="col-md-6 col-lg-4">
-                    @include('activities.card')
+                    @include('activities.card', ['large' => true])
                 </div>
             @empty
-                <p class="text-muted">Belum ada kegiatan yang tersedia.</p>
+                <p class="text-center">Belum ada kegiatan yang tersedia.</p>
             @endforelse
         </div>
-    </div>
+    </section>
 @endsection

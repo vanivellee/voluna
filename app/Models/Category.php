@@ -12,4 +12,14 @@ class Category extends Model
     {
         return $this->hasMany(Activity::class);
     }
+
+    public function badgeClass(): string
+    {
+        return match ($this->slug) {
+            'lingkungan' => 'v-badge-green',
+            'pendidikan', 'kesehatan' => 'v-badge-blue',
+            'sosial', 'bencana-alam' => 'v-badge-red',
+            default => 'v-badge-neutral',
+        };
+    }
 }

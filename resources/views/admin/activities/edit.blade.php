@@ -1,23 +1,22 @@
 @extends('layouts.admin')
 
 @section('title', 'Edit Kegiatan')
+@section('page_title', 'Edit Kegiatan Volunteer')
 
 @section('content')
-    <h4 class="mb-3">Edit Kegiatan</h4>
+    <div class="v-panel v-form-panel">
+        <form action="{{ route('admin.activities.update', $activity) }}" method="POST" enctype="multipart/form-data">
+            @csrf
+            @method('PUT')
 
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <form action="{{ route('admin.activities.update', $activity) }}" method="POST" enctype="multipart/form-data">
-                @csrf
-                @method('PUT')
+            @include('admin.activities.form')
 
-                @include('admin.activities.form')
+            <hr class="v-divider mt-4 mb-3">
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-                    <a href="{{ route('admin.activities.index') }}" class="btn btn-secondary">Batal</a>
-                </div>
-            </form>
-        </div>
+            <div class="d-flex justify-content-end gap-3">
+                <a href="{{ route('admin.activities.index') }}" class="btn btn-v-outline-dark">Batal</a>
+                <button type="submit" class="btn btn-v-primary">Simpan Perubahan</button>
+            </div>
+        </form>
     </div>
 @endsection

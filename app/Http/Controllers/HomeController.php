@@ -13,12 +13,10 @@ class HomeController extends Controller
         $latestActivities = Activity::with('category')
             ->where('status', 'aktif')
             ->latest()
-            ->take(6)
+            ->take(3)
             ->get();
 
-        $categories = Category::withCount('activities')->orderBy('name')->get();
-
-        return view('home', compact('latestActivities', 'categories'));
+        return view('home', compact('latestActivities'));
     }
 
     public function index(Request $request)

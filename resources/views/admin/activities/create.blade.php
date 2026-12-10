@@ -1,22 +1,21 @@
 @extends('layouts.admin')
 
 @section('title', 'Tambah Kegiatan')
+@section('page_title', 'Tambah Kegiatan Volunteer')
 
 @section('content')
-    <h4 class="mb-3">Tambah Kegiatan Baru</h4>
+    <div class="v-panel v-form-panel">
+        <form action="{{ route('admin.activities.store') }}" method="POST" enctype="multipart/form-data">
+            @csrf
 
-    <div class="card shadow-sm">
-        <div class="card-body">
-            <form action="{{ route('admin.activities.store') }}" method="POST" enctype="multipart/form-data">
-                @csrf
+            @include('admin.activities.form')
 
-                @include('admin.activities.form')
+            <hr class="v-divider mt-4 mb-3">
 
-                <div class="mt-4">
-                    <button type="submit" class="btn btn-primary">Simpan</button>
-                    <a href="{{ route('admin.activities.index') }}" class="btn btn-secondary">Batal</a>
-                </div>
-            </form>
-        </div>
+            <div class="d-flex justify-content-end gap-3">
+                <a href="{{ route('admin.activities.index') }}" class="btn btn-v-outline-dark">Batal</a>
+                <button type="submit" class="btn btn-v-primary">Simpan Kegiatan</button>
+            </div>
+        </form>
     </div>
 @endsection

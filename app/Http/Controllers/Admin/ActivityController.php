@@ -14,7 +14,13 @@ class ActivityController extends Controller
     {
         $activities = Activity::with('category')->latest()->paginate(10);
 
-    return view('admin.activities.index', compact('activities'));
+        $totalCount = Activity::count();
+        $activeCount = Activity::where('status', 'aktif')->count();
+        $finishedCount = Activity::where('status', 'selesai')->count();
+
+        return view('admin.activities.index', compact(
+            'activities', 'totalCount', 'activeCount', 'finishedCount'
+        ));
     }
 
     public function create()
@@ -93,5 +99,3 @@ class ActivityController extends Controller
         ];
     }
 }
-
-

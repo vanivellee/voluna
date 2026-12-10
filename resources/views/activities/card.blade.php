@@ -1,17 +1,28 @@
-<div class="card h-100 shadow-sm border-0">
+<div class="v-card {{ !empty($large) ? 'v-card-lg' : '' }}">
     @if ($activity->poster)
-        <img src="{{ asset('storage/' . $activity->poster) }}" class="card-img-top" alt="{{ $activity->title }}" style="height: 180px; object-fit: cover;">
+        <img src="{{ asset('storage/' . $activity->poster) }}" alt="{{ $activity->title }}" class="v-card-img">
     @else
-        <div class="bg-secondary-subtle d-flex align-items-center justify-content-center" style="height: 180px;">
-            <i class="bi bi-image text-secondary fs-1"></i>
-        </div>
+        <div class="v-card-img-placeholder"></div>
     @endif
 
-    <div class="card-body d-flex flex-column">
-        <span class="badge bg-primary-subtle text-primary align-self-start mb-2">{{ $activity->category->name }}</span>
-        <h5 class="card-title">{{ $activity->title }}</h5>
-        <p class="text-muted small mb-1"><i class="bi bi-geo-alt"></i> {{ $activity->location }}</p>
-        <p class="text-muted small mb-3"><i class="bi bi-calendar-event"></i> {{ $activity->start_date->format('d M Y') }}</p>
-        <a href="{{ route('activities.show', $activity) }}" class="btn btn-outline-primary mt-auto">Lihat Detail</a>
+    <div class="v-card-body">
+        <span class="v-badge {{ $activity->category->badgeClass() }}">{{ $activity->category->name }}</span>
+
+        <h3 class="v-card-title">{{ $activity->title }}</h3>
+
+        @empty($large)
+            <p class="v-card-organizer">{{ $activity->organizer }}</p>
+        @endempty
+
+        <div class="v-meta"><i class="bi bi-geo-alt"></i> {{ $activity->location }}</div>
+        <div class="v-meta"><i class="bi bi-calendar"></i> {{ $activity->start_date->translatedFormat('d F Y') }}</div>
+
+        @if (!empty($large))
+            <p class="v-card-text">{{ \Illuminate\Support\Str::limit($activity->description, 90) }}</p>
+        @else
+            <div class="mb-3"></div>
+        @endif
+
+        <a href="{{ route('activities.show', $activity) }}" class="btn btn-v-outline-blue w-100 mt-auto">Lihat Detail</a>
     </div>
 </div>

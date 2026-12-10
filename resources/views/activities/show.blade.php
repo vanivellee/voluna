@@ -4,55 +4,104 @@
 
 @section('content')
     <div class="container py-5">
-        <a href="{{ route('activities.index') }}" class="text-decoration-none d-inline-block mb-3">
-            <i class="bi bi-arrow-left"></i> Kembali ke daftar kegiatan
-        </a>
+        <div class="v-detail">
+            <a href="{{ route('activities.index') }}" class="v-back-link">&larr; Kembali ke Daftar Kegiatan</a>
 
-        <div class="row g-4">
-            <div class="col-lg-5">
-                @if ($activity->poster)
-                    <img src="{{ asset('storage/' . $activity->poster) }}" alt="{{ $activity->title }}" class="img-fluid rounded shadow-sm w-100">
-                @else
-                    <div class="bg-secondary-subtle rounded d-flex align-items-center justify-content-center" style="height: 300px;">
-                        <i class="bi bi-image text-secondary" style="font-size: 4rem;"></i>
+            @if ($activity->poster)
+                <img src="{{ asset('storage/' . $activity->poster) }}" alt="{{ $activity->title }}" class="v-detail-banner">
+            @else
+                <div class="v-detail-banner-placeholder"></div>
+            @endif
+
+            <div class="v-detail-card">
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="v-badge {{ $activity->category->badgeClass() }}">{{ $activity->category->name }}</span>
+                    @if ($activity->status === 'aktif')
+                        <span class="v-badge v-badge-green">Pendaftaran Dibuka</span>
+                    @else
+                        <span class="v-badge v-badge-neutral">Pendaftaran Ditutup</span>
+                    @endif
+                </div>
+
+                <h1 class="v-detail-title">{{ $activity->title }}</h1>
+
+                <div class="v-info-box">
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <div class="v-info-item">
+                                <i class="bi bi-people"></i>
+                                <div>
+                                    <div class="v-info-label">Penyelenggara</div>
+                                    <div class="v-info-value">{{ $activity->organizer }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="v-info-item">
+                                <i class="bi bi-geo-alt"></i>
+                                <div>
+                                    <div class="v-info-label">Lokasi</div>
+                                    <div class="v-info-value">{{ $activity->location }}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="v-info-item">
+                                <i class="bi bi-calendar3"></i>
+                                <div>
+                                    <div class="v-info-label">Tanggal Pelaksanaan</div>
+                                    <div class="v-info-value">
+                                        @if ($activity->start_date->isSameDay($activity->end_date))
+                                            {{ $activity->start_date->translatedFormat('d F Y') }}
+                                        @elseif ($activity->start_date->isSameMonth($activity->end_date))
+                                            {{ $activity->start_date->format('d') }} &ndash; {{ $activity->end_date->translatedFormat('d F Y') }}
+                                        @else
+                                            {{ $activity->start_date->translatedFormat('d F Y') }} &ndash; {{ $activity->end_date->translatedFormat('d F Y') }}
+                                        @endif
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="v-info-item">
+                                <i class="bi bi-calendar-check"></i>
+                                <div>
+                                    <div class="v-info-label">Batas Pendaftaran</div>
+                                    <div class="v-info-value">{{ $activity->registration_deadline->translatedFormat('d F Y') }}</div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
-                @endif
-            </div>
+                </div>
 
-            <div class="col-lg-7">
-                <span class="badge bg-primary-subtle text-primary mb-2">{{ $activity->category->name }}</span>
-                @if ($activity->status === 'selesai')
-                    <span class="badge bg-secondary mb-2">Pendaftaran Ditutup</span>
-                @endif
+                <hr class="v-divider">
 
-                <h1 class="fw-bold h2">{{ $activity->title }}</h1>
+                <h2 class="v-subheading">Deskripsi Kegiatan</h2>
+                <p class="v-description">{{ $activity->description }}</p>
 
-                <ul class="list-unstyled text-muted mb-4">
-                    <li class="mb-1"><i class="bi bi-building"></i> {{ $activity->organizer }}</li>
-                    <li class="mb-1"><i class="bi bi-geo-alt"></i> {{ $activity->location }}</li>
-                    <li class="mb-1"><i class="bi bi-calendar-event"></i> {{ $activity->start_date->format('d M Y') }} &ndash; {{ $activity->end_date->format('d M Y') }}</li>
-                    <li class="mb-1"><i class="bi bi-alarm"></i> Batas daftar: {{ $activity->registration_deadline->format('d M Y') }}</li>
-                </ul>
+                <hr class="v-divider">
 
-                @if ($activity->status === 'aktif')
-                    <a href="{{ $activity->registration_url }}" target="_blank" rel="noopener" class="btn btn-primary btn-lg w-100 mb-4">
-                        Daftar Sekarang <i class="bi bi-box-arrow-up-right"></i>
-                    </a>
-                @else
-                    <button class="btn btn-secondary btn-lg w-100 mb-4" disabled>Pendaftaran Sudah Ditutup</button>
-                @endif
-
-                <h5 class="fw-bold">Deskripsi</h5>
-                <p style="white-space: pre-line;">{{ $activity->description }}</p>
-
-                <h5 class="fw-bold mt-4">Persyaratan</h5>
-                <ul>
+                <h2 class="v-subheading">Persyaratan Relawan</h2>
+                <ul class="v-requirements">
                     @foreach (preg_split('/\r\n|\r|\n/', $activity->requirements) as $requirement)
                         @if (trim($requirement) !== '')
                             <li>{{ $requirement }}</li>
                         @endif
                     @endforeach
                 </ul>
+
+                <hr class="v-divider">
+
+                <div class="text-center">
+                    @if ($activity->status === 'aktif')
+                        <a href="{{ $activity->registration_url }}" target="_blank" rel="noopener" class="btn btn-v-primary btn-v-lg">
+                            Daftar Sekarang <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                        <p class="v-note">Anda akan diarahkan ke formulir pendaftaran resmi penyelenggara pada tab baru.</p>
+                    @else
+                        <button class="btn btn-v-light btn-v-lg" disabled>Pendaftaran Sudah Ditutup</button>
+                    @endif
+                </div>
             </div>
         </div>
     </div>
